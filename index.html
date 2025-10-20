@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Nwabueze | Project Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background-light: #f0f2f5;
+            --text-light: #1c1e21;
+            --primary-light: #0062E0;
+            --card-light: #ffffff;
+            --border-light: #e4e6eb;
+
+            --background-dark: #18191a;
+            --text-dark: #e4e6eb;
+            --primary-dark: #4dabf7;
+            --card-dark: #242526;
+            --border-dark: #3a3b3c;
+        }
+
+        .light-theme {
+            --background: var(--background-light);
+            --text-color: var(--text-light);
+            --text-secondary: #65676b;
+            --primary: var(--primary-light);
+            --card: var(--card-light);
+            --border: var(--border-light);
+        }
+
+        .dark-theme {
+            --background: var(--background-dark);
+            --text-color: var(--text-dark);
+            --text-secondary: #b0b3b8;
+            --primary: var(--primary-dark);
+            --card: var(--card-dark);
+            --border: var(--border-dark);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--background);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .text-secondary { color: var(--text-secondary); }
+        .bg-card { background-color: var(--card); }
+        .border-custom { border-color: var(--border); }
+        .primary-text { color: var(--primary); }
+        .primary-bg { background-color: var(--primary); }
+        .primary-border { border-color: var(--primary); }
+
+        .section-card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03), 0 2px 4px -2px rgba(0,0,0,0.03);
+        }
+        
+        .section-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+        }
+
+        .reveal {
+            opacity: 0;
+            filter: blur(5px);
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out, filter 0.6s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            background-color: var(--card);
+            border-right: 1px solid var(--border);
+        }
+        
+        .sidebar-link {
+            transition: all 0.2s;
+        }
+        
+        .sidebar-link.active {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .sidebar-link:not(.active):hover {
+            color: var(--text-color);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+             background-color: rgba(24, 25, 26, 0.9);
+             backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="dark-theme">
+    <canvas id="bg-canvas" class="fixed top-0 left-0 w-full h-full -z-10"></canvas>
+    <div class="flex">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar fixed top-0 left-0 h-full w-64 p-8 hidden lg:flex flex-col justify-between">
+            <div>
+                <a href="#home" class="text-3xl font-extrabold tracking-tight mb-12 block">
+                    <span class="primary-text">John</span><br>Nwabueze
+                </a>
+                <nav class="flex flex-col space-y-6" id="desktop-nav">
+                    <a href="#about" class="sidebar-link text-secondary">About</a>
+                    <a href="#experience" class="sidebar-link text-secondary">Experience</a>
+                    <a href="#skills" class="sidebar-link text-secondary">Skills</a>
+                    <a href="#certifications" class="sidebar-link text-secondary">Certifications</a>
+                    <a href="#contact" class="sidebar-link text-secondary">Contact</a>
+                </nav>
+            </div>
+            <div>
+                <!-- Theme Switcher Here (if you want it in the sidebar) -->
+            </div>
+        </aside>
+
+        <!-- Mobile Header -->
+        <header class="lg:hidden fixed top-0 left-0 w-full z-40 bg-card border-b border-custom">
+            <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="#home" class="text-xl font-bold tracking-tight">
+                    <span class="primary-text">J</span>N
+                </a>
+                <button id="menu-btn" class="z-50">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 w-full h-full flex-col justify-center items-center space-y-8 text-2xl hidden z-40">
+            <a href="#about" class="mobile-nav-link">About</a>
+            <a href="#experience" class="mobile-nav-link">Experience</a>
+            <a href="#skills" class="mobile-nav-link">Skills</a>
+            <a href="#contact" class="mobile-nav-link">Contact</a>
+        </div>
+
+
+        <main class="lg:ml-64 w-full lg:w-[calc(100%-16rem)] min-h-screen">
+            <div class="container mx-auto px-6 md:px-12 py-24">
+                
+                <!-- Hero Section -->
+                <section id="home" class="min-h-screen flex items-center -mt-24 reveal">
+                    <div>
+                        <p class="primary-text font-bold mb-2">Hi, my name is</p>
+                        <h1 class="text-5xl md:text-7xl font-extrabold mb-4">John Nwabueze.</h1>
+                        <h2 class="text-4xl md:text-6xl font-extrabold text-secondary mb-8">I build and manage projects.</h2>
+                        <p class="max-w-3xl text-lg text-secondary leading-relaxed mb-10">
+                            I'm a Project Manager specializing in Agile methodologies, strategic planning, and stakeholder communication. I thrive on leading teams to deliver high-value projects efficiently and effectively, from concept to launch.
+                        </p>
+                        <a href="#contact" class="primary-bg text-white font-bold py-4 px-10 rounded-lg hover:opacity-90 transition duration-300 inline-block">
+                            Get In Touch
+                        </a>
+                    </div>
+                </section>
+
+                <!-- About Me Section -->
+                <section id="about" class="py-24 reveal">
+                    <h2 class="text-4xl font-bold mb-12">About Me</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-10 items-center">
+                        <div class="md:col-span-3 text-lg text-secondary leading-relaxed space-y-4">
+                           <p>
+                               As a results-driven Project Manager, I bring hands-on experience in leading technology and infrastructure projects. I specialize in both Agile (Scrum/Kanban) and traditional project management frameworks, with a strong focus on budget management, stakeholder alignment, and on-time delivery.
+                           </p>
+                           <p>
+                                I am passionate about driving value and fostering team collaboration to turn complex challenges into successful outcomes. My goal is to contribute to long-term growth in a dynamic work environment where I can apply my skills to deliver exceptional results.
+                           </p>
+                        </div>
+                         <div class="md:col-span-2">
+                             <div class="bg-card p-2 rounded-lg border border-custom">
+                                <img src="https://placehold.co/600x600/1f2937/818cf8?text=JN" alt="John Nwabueze" class="rounded-md w-full">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Experience Section -->
+                 <section id="experience" class="py-24 reveal">
+                    <h2 class="text-4xl font-bold mb-12">Where I've Worked</h2>
+                    <div class="space-y-12">
+                         <!-- Experience Item -->
+                        <div class="section-card rounded-lg p-6 flex flex-col md:flex-row gap-6">
+                            <div class="md:w-1/4 text-sm primary-text font-semibold">Nov 2024 - Present</div>
+                            <div class="md:w-3/4">
+                                <h3 class="text-2xl font-bold">Project Manager • JZ Holdings</h3>
+                                <ul class="list-disc pl-5 mt-2 text-secondary space-y-1">
+                                    <li>Oversee the entire project lifecycle, from initial planning and scope definition to execution, monitoring, and successful delivery.</li>
+                                    <li>Manage project budgets, timelines, resources, and stakeholder communications to ensure alignment with strategic business objectives.</li>
+                                </ul>
+                            </div>
+                        </div>
+                         <!-- Experience Item -->
+                        <div class="section-card rounded-lg p-6 flex flex-col md:flex-row gap-6">
+                            <div class="md:w-1/4 text-sm primary-text font-semibold">Feb 2025 - Jul 2025</div>
+                            <div class="md:w-3/4">
+                                <h3 class="text-2xl font-bold">Lead Project Manager • MentorLED</h3>
+                                <ul class="list-disc pl-5 mt-2 text-secondary space-y-1">
+                                    <li>Directed the development and launch of Peenly, a digital platform, from concept to MVP.</li>
+                                    <li>Maintained project timeline, charter, and governance framework.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Experience Item -->
+                         <div class="section-card rounded-lg p-6 flex flex-col md:flex-row gap-6">
+                            <div class="md:w-1/4 text-sm primary-text font-semibold">Mar 2024 - Apr 2024</div>
+                            <div class="md:w-3/4">
+                                <h3 class="text-2xl font-bold">Agile Project Manager • Skill Harvest</h3>
+                                <ul class="list-disc pl-5 mt-2 text-secondary space-y-1">
+                                    <li>Designed the product framework for a music streaming platform using Scrum.</li>
+                                    <li>Coordinated sprint planning and backlog prioritization.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Experience Item -->
+                        <div class="section-card rounded-lg p-6 flex flex-col md:flex-row gap-6">
+                            <div class="md:w-1/4 text-sm primary-text font-semibold">Feb 2024 - Mar 2024</div>
+                            <div class="md:w-3/4">
+                                <h3 class="text-2xl font-bold">Project Manager • Skill Harvest</h3>
+                                <ul class="list-disc pl-5 mt-2 text-secondary space-y-1">
+                                    <li>Managed a local maternity construction project, including scope, charter, and cost planning.</li>
+                                    <li>Controlled budget allocation and ensured effective cost utilization.</li>
+                                </ul>
+                            </div>
+                        </div>
+                         <!-- Experience Item -->
+                        <div class="section-card rounded-lg p-6 flex flex-col md:flex-row gap-6">
+                            <div class="md:w-1/4 text-sm primary-text font-semibold">Sep 2022 - Oct 2022</div>
+                            <div class="md:w-3/4">
+                                <h3 class="text-2xl font-bold">Project Manager • Learnali</h3>
+                                <ul class="list-disc pl-5 mt-2 text-secondary space-y-1">
+                                    <li>Conducted financial analysis for an electronics company and implemented corrective solutions.</li>
+                                    <li>Led solution execution, aligning deliverables with business objectives.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Skills & Tools Section -->
+                <section id="skills" class="py-24 reveal">
+                    <h2 class="text-4xl font-bold mb-12">Skills & Expertise</h2>
+                     <div class="space-y-10">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4">Core Competencies</h3>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="bg-card border border-custom py-2 px-4 rounded-md text-secondary">Project Planning & Execution</span>
+                                <span class="bg-card border border-custom py-2 px-4 rounded-md text-secondary">Budget & Cost Management</span>
+                                <span class="bg-card border border-custom py-2 px-4 rounded-md text-secondary">Stakeholder Communication</span>
+                                <span class="bg-card border border-custom py-2 px-4 rounded-md text-secondary">Risk & Change Management</span>
+                                <span class="bg-card border border-custom py-2 px-4 rounded-md text-secondary">Agile & Waterfall</span>
+                                <span class="bg-card border border-custom py-2 px-4 rounded-md text-secondary">Strategic Planning</span>
+                            </div>
+                        </div>
+                         <div>
+                            <h3 class="text-2xl font-bold mb-4">Technical Tools</h3>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="bg-card border border-custom py-2 px-4 rounded-md text-secondary">Asana</span>
+                                <span class="bg-card border border-custom py-2 px-4 rounded-md text-secondary">Trello</span>
+                                <span class="bg-card border border-custom py-2 px-4 rounded-md text-secondary">Jira</span>
+                                <span class="bg-card border border-custom py-2 px-4 rounded-md text-secondary">Slack</span>
+                                <span class="bg-card border border-custom py-2 px-4 rounded-md text-secondary">Microsoft Office Suite</span>
+                                <span class="bg-card border border-custom py-2 px-4 rounded-md text-secondary">Google Workspace</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Certifications -->
+                <section id="certifications" class="py-24 reveal">
+                    <h2 class="text-4xl font-bold mb-12">Certifications</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                         <div class="section-card rounded-lg p-6">
+                            <h3 class="font-bold text-lg primary-text">Project Management Essentials</h3>
+                            <p class="text-secondary">Management & Strategy Institute (2024)</p>
+                        </div>
+                         <div class="section-card rounded-lg p-6">
+                            <h3 class="font-bold text-lg primary-text">Agile Project Management</h3>
+                            <p class="text-secondary">Skill Harvest (2024)</p>
+                        </div>
+                        <div class="section-card rounded-lg p-6">
+                            <h3 class="font-bold text-lg primary-text">Business Management</h3>
+                            <p class="text-secondary">MasterCard (2023)</p>
+                        </div>
+                        <div class="section-card rounded-lg p-6">
+                            <h3 class="font-bold text-lg primary-text">Junior Project Manager</h3>
+                            <p class="text-secondary">MentorLED (2025)</p>
+                        </div>
+                        <div class="section-card rounded-lg p-6">
+                            <h3 class="font-bold text-lg primary-text">AI Augmented Professional Development</h3>
+                            <p class="text-secondary">ALX (2024)</p>
+                        </div>
+                        <div class="section-card rounded-lg p-6">
+                            <h3 class="font-bold text-lg primary-text">Project Management</h3>
+                            <p class="text-secondary">Learnali (2022)</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Gemini Project Assistant -->
+                <section id="gemini-assistant" class="py-24 reveal">
+                    <h2 class="text-4xl font-bold mb-4">Project Breakdown Assistant</h2>
+                    <p class="text-lg text-secondary mb-8 max-w-3xl">
+                        Curious how I'd approach a project? Enter a project idea below, and my AI-powered assistant will generate a high-level breakdown, including phases, tasks, and potential risks.
+                    </p>
+                    <div class="section-card rounded-lg p-6">
+                        <textarea id="project-idea" class="w-full bg-transparent border border-custom rounded-md p-3 text-secondary focus:outline-none focus:ring-2 focus:ring-[var(--primary)] transition" rows="3" placeholder="e.g., 'Develop a mobile app for local community events'"></textarea>
+                        <button id="generate-breakdown" class="primary-bg text-white font-bold py-3 px-6 rounded-lg hover:opacity-90 transition duration-300 inline-block mt-4">
+                            ✨ Generate Project Plan
+                        </button>
+                        <div id="breakdown-result" class="mt-6 text-secondary hidden">
+                            <div id="loader" class="flex items-center gap-4">
+                               <div class="w-8 h-8 border-4 border-t-transparent border-[var(--primary)] rounded-full animate-spin"></div>
+                               <span>Analyzing project and generating breakdown...</span>
+                            </div>
+                            <div id="result-content" class="space-y-4"></div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- Contact Section -->
+                <section id="contact" class="py-24 text-center reveal">
+                    <h2 class="text-4xl font-bold mb-4">What's Next?</h2>
+                    <div class="max-w-xl mx-auto">
+                        <p class="text-lg text-secondary mb-8">
+                            I'm always open to discussing new projects and opportunities. My inbox is open, so feel free to reach out. I'll do my best to get back to you!
+                        </p>
+                        <a href="mailto:nwabuezebosco@gmail.com" class="primary-bg text-white font-bold py-4 px-10 rounded-lg hover:opacity-90 transition duration-300 inline-block text-lg">
+                           Say Hello
+                        </a>
+                    </div>
+                </section>
+            </div>
+             <footer class="text-center py-6 text-secondary text-sm">
+                <p>&copy; 2025 John Nwabueze</p>
+            </footer>
+        </main>
+        
+        <!-- Floating Theme Toggle -->
+        <div class="fixed bottom-8 right-8 z-50">
+             <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="theme-toggle" class="sr-only peer" checked>
+              <div class="w-14 h-7 bg-gray-500 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-1 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[var(--primary)]"></div>
+            </label>
+        </div>
+    </div>
+
+    <script>
+        // Theme Switcher
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        themeToggle.addEventListener('change', () => {
+            body.classList.toggle('dark-theme', themeToggle.checked);
+            body.classList.toggle('light-theme', !themeToggle.checked);
+        });
+
+        // Reveal on scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Active sidebar link on scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('#desktop-nav a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        
+        const toggleMenu = () => mobileMenu.classList.toggle('hidden');
+        
+        menuBtn.addEventListener('click', toggleMenu);
+        mobileNavLinks.forEach(link => link.addEventListener('click', toggleMenu));
+        
+        // Gemini API Feature
+        const generateBtn = document.getElementById('generate-breakdown');
+        const projectIdeaInput = document.getElementById('project-idea');
+        const breakdownResultDiv = document.getElementById('breakdown-result');
+        const loader = document.getElementById('loader');
+        const resultContent = document.getElementById('result-content');
+
+        generateBtn.addEventListener('click', async () => {
+            const projectIdea = projectIdeaInput.value;
+            if (!projectIdea.trim()) {
+                alert('Please enter a project idea.');
+                return;
+            }
+
+            breakdownResultDiv.classList.remove('hidden');
+            loader.style.display = 'flex';
+            resultContent.innerHTML = '';
+            generateBtn.disabled = true;
+
+            const apiKey = "AIzaSyBiXhCg-Ljv5GqDSUmU6DUrgqwJRrNqdk8"; // Canvas will provide this
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            const systemPrompt = `You are an expert Project Manager. Your task is to take a project idea and break it down into a structured, high-level plan.
+            Provide:
+            1.  **Project Title**: A clear, concise title.
+            2.  **Project Phases**: Break the project into logical phases (e.g., Discovery, Planning, Execution, Launch).
+            3.  **Key Tasks**: List 2-4 critical tasks under each phase.
+            4.  **Potential Risks**: Identify 2-3 potential risks with brief mitigation suggestions.
+            
+            Format the entire output in clean markdown. Use headings for each section.`;
+
+            const payload = {
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+                contents: [{
+                    parts: [{ text: `Project Idea: "${projectIdea}"` }]
+                }],
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API error: ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    // Simple markdown to HTML conversion
+                    let html = text
+                        .replace(/#\#\#\#\s*(.*)/g, '<h4 class="font-bold text-md primary-text mt-4">$1</h4>')
+                        .replace(/#\#\#\s*(.*)/g, '<h3 class="font-bold text-lg primary-text mt-4">$1</h3>')
+                        .replace(/#\#\s*(.*)/g, '<h2 class="text-xl font-bold mt-4">$1</h2>')
+                        .replace(/#\s*(.*)/g, '<h1 class="text-2xl font-bold mb-4">$1</h1>')
+                        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                        .replace(/\*\s(.*?)\n/g, '<li class="ml-5 list-disc">$1</li>')
+                        .replace(/\n/g, '<br>');
+                    
+                    resultContent.innerHTML = `<div class="prose dark:prose-invert max-w-none">${html}</div>`;
+                } else {
+                    throw new Error("No content received from API.");
+                }
+
+            } catch (error) {
+                console.error("Error calling Gemini API:", error);
+                resultContent.innerHTML = `<p class="text-red-400">Sorry, something went wrong while generating the breakdown. Please try again later.</p>`;
+            } finally {
+                loader.style.display = 'none';
+                generateBtn.disabled = false;
+            }
+        });
+
+        // Background Motion Graphics
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+
+        const particleConfig = {
+            count: 40,
+            speed: 0.1,
+            connectionDistance: 120,
+        };
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * bgCanvas.width;
+                this.y = Math.random() * bgCanvas.height;
+                this.vx = (Math.random() - 0.5) * particleConfig.speed;
+                this.vy = (Math.random() - 0.5) * particleConfig.speed;
+                this.radius = Math.random() * 1.5 + 1;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > bgCanvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > bgCanvas.height) this.vy *= -1;
+            }
+
+            draw() {
+                const primaryColor = getComputedStyle(document.body).getPropertyValue('--primary').trim();
+                bgCtx.fillStyle = primaryColor;
+                bgCtx.beginPath();
+                bgCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                bgCtx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < particleConfig.count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function handleParticles() {
+            const primaryColor = getComputedStyle(document.body).getPropertyValue('--primary').trim();
+            // Convert hex to rgb for rgba
+            let r=0, g=0, b=0;
+            if (primaryColor.startsWith('#')) {
+                r = parseInt(primaryColor.slice(1, 3), 16);
+                g = parseInt(primaryColor.slice(3, 5), 16);
+                b = parseInt(primaryColor.slice(5, 7), 16);
+            }
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < particleConfig.connectionDistance) {
+                        const opacity = 1 - distance / particleConfig.connectionDistance;
+                        bgCtx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${opacity * 0.5})`;
+                        bgCtx.lineWidth = 0.5;
+                        bgCtx.beginPath();
+                        bgCtx.moveTo(particles[i].x, particles[i].y);
+                        bgCtx.lineTo(particles[j].x, particles[j].y);
+                        bgCtx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateBackground() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+            handleParticles();
+            requestAnimationFrame(animateBackground);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+
+        initParticles();
+        animateBackground();
+
+    </script>
+</body>
+</html>
+
+
+
+
+
