@@ -128,23 +128,31 @@
         </aside>
 
         <!-- Mobile Header -->
-        <header class="lg:hidden fixed top-0 left-0 w-full z-40 bg-card border-b border-custom">
+        <header class="lg:hidden fixed top-0 left-0 w-full z-50 bg-card border-b border-custom">
             <div class="container mx-auto px-6 py-4 flex justify-between items-center">
                 <a href="#home" class="text-xl font-bold tracking-tight">
                     <span class="primary-text">J</span>N
                 </a>
-                <button id="menu-btn" class="z-50">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                <button id="menu-btn" class="z-50 p-2 focus:outline-none" aria-label="Toggle Menu">
+                    <!-- Hamburger Icon -->
+                    <svg id="hamburger-icon" class="w-6 h-6 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                    <!-- Close Icon -->
+                    <svg id="close-icon" class="w-6 h-6 hidden transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
                 </button>
             </div>
         </header>
 
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 w-full h-full flex-col justify-center items-center space-y-8 text-2xl hidden z-40">
-            <a href="#about" class="mobile-nav-link">About</a>
-            <a href="#experience" class="mobile-nav-link">Experience</a>
-            <a href="#skills" class="mobile-nav-link">Skills</a>
-            <a href="#contact" class="mobile-nav-link">Contact</a>
+        <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 w-full h-full flex flex-col justify-center items-center space-y-8 text-2xl hidden z-40">
+            <a href="#home" class="mobile-nav-link font-semibold hover:text-[var(--primary)] transition">Home</a>
+            <a href="#about" class="mobile-nav-link font-semibold hover:text-[var(--primary)] transition">About</a>
+            <a href="#experience" class="mobile-nav-link font-semibold hover:text-[var(--primary)] transition">Experience</a>
+            <a href="#skills" class="mobile-nav-link font-semibold hover:text-[var(--primary)] transition">Skills</a>
+            <a href="#contact" class="mobile-nav-link font-semibold hover:text-[var(--primary)] transition">Contact</a>
         </div>
 
 
@@ -155,8 +163,8 @@
                 <section id="home" class="min-h-screen flex items-center -mt-24 reveal">
                     <div>
                         <p class="primary-text font-bold mb-2">Hi, my name is</p>
-                        <h1 class="text-5xl md:text-7xl font-extrabold mb-4">John Nwabueze.</h1>
-                        <h2 class="text-4xl md:text-6xl font-extrabold text-secondary mb-8">I build and manage projects.</h2>
+                        <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold mb-4">John Nwabueze.</h1>
+                        <h2 class="text-3xl sm:text-4xl md:text-6xl font-extrabold text-secondary mb-8">I build and manage projects.</h2>
                         <p class="max-w-3xl text-lg text-secondary leading-relaxed mb-10">
                             I'm a Project Manager specializing in Agile methodologies, strategic planning, and stakeholder communication. I thrive on leading teams to deliver high-value projects efficiently and effectively, from concept to launch.
                         </p>
@@ -178,9 +186,9 @@
                                 I am passionate about driving value and fostering team collaboration to turn complex challenges into successful outcomes. My goal is to contribute to long-term growth in a dynamic work environment where I can apply my skills to deliver exceptional results.
                            </p>
                         </div>
-                         <div class="md:col-span-2">
-                             <div class="bg-card p-2 rounded-lg border border-custom">
-                                <img src="https://placehold.co/600x600/1f2937/818cf8?text=JN" alt="John Nwabueze" class="rounded-md w-full">
+                         <div class="md:col-span-2 flex justify-center">
+                             <div class="bg-card p-2 rounded-lg border border-custom max-w-xs md:max-w-none w-full">
+                                <img src="profile%20pic.jpg" alt="John Nwabueze" class="rounded-md w-full">
                             </div>
                         </div>
                     </div>
@@ -400,8 +408,21 @@
         const menuBtn = document.getElementById('menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+        const closeIcon = document.getElementById('close-icon');
         
-        const toggleMenu = () => mobileMenu.classList.toggle('hidden');
+        const toggleMenu = () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                hamburgerIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                hamburgerIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        };
         
         menuBtn.addEventListener('click', toggleMenu);
         mobileNavLinks.forEach(link => link.addEventListener('click', toggleMenu));
@@ -425,43 +446,22 @@
             resultContent.innerHTML = '';
             generateBtn.disabled = true;
 
-            const apiKey = "AIzaSyBiXhCg-Ljv5GqDSUmU6DUrgqwJRrNqdk8"; // Canvas will provide this
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
-
-            const systemPrompt = `You are an expert Project Manager. Your task is to take a project idea and break it down into a structured, high-level plan.
-            Provide:
-            1.  **Project Title**: A clear, concise title.
-            2.  **Project Phases**: Break the project into logical phases (e.g., Discovery, Planning, Execution, Launch).
-            3.  **Key Tasks**: List 2-4 critical tasks under each phase.
-            4.  **Potential Risks**: Identify 2-3 potential risks with brief mitigation suggestions.
-            
-            Format the entire output in clean markdown. Use headings for each section.`;
-
-            const payload = {
-                systemInstruction: {
-                    parts: [{ text: systemPrompt }]
-                },
-                contents: [{
-                    parts: [{ text: `Project Idea: "${projectIdea}"` }]
-                }],
-            };
-
             try {
-                const response = await fetch(apiUrl, {
+                const response = await fetch('/api/generate-breakdown', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify({ projectIdea })
                 });
 
                 if (!response.ok) {
-                    throw new Error(`API error: ${response.statusText}`);
+                    const errData = await response.json().catch(() => ({}));
+                    throw new Error(errData.error || `API error: ${response.statusText || response.status}`);
                 }
 
                 const result = await response.json();
-                const candidate = result.candidates?.[0];
+                const text = result.text;
 
-                if (candidate && candidate.content?.parts?.[0]?.text) {
-                    const text = candidate.content.parts[0].text;
+                if (text) {
                     // Simple markdown to HTML conversion
                     let html = text
                         .replace(/#\#\#\#\s*(.*)/g, '<h4 class="font-bold text-md primary-text mt-4">$1</h4>')
@@ -479,7 +479,7 @@
 
             } catch (error) {
                 console.error("Error calling Gemini API:", error);
-                resultContent.innerHTML = `<p class="text-red-400">Sorry, something went wrong while generating the breakdown. Please try again later.</p>`;
+                resultContent.innerHTML = `<p class="text-red-400">Sorry, something went wrong while generating the breakdown:<br><span class="text-sm font-mono opacity-80">${error.message}</span></p>`;
             } finally {
                 loader.style.display = 'none';
                 generateBtn.disabled = false;
